@@ -163,7 +163,7 @@ export function QuizFilters({ filters, onFilterChange, loading }: QuizFiltersPro
               <SelectValue placeholder="Dificuldade" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Todas</SelectItem>
+              <SelectItem value="all">Todas as dificuldades</SelectItem>
               {availableOptions.difficulties.map((diff) => (
                 <SelectItem key={diff} value={diff}>
                   {getDifficultyLabel(diff)}
@@ -182,7 +182,7 @@ export function QuizFilters({ filters, onFilterChange, loading }: QuizFiltersPro
               <SelectValue placeholder="Tipo de Questão" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Todas</SelectItem>
+              <SelectItem value="all">Todos os tipos</SelectItem>
               {availableOptions.is_official.includes(true) && (
                 <SelectItem value="true">Oficiais</SelectItem>
               )}
