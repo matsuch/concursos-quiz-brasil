@@ -4,7 +4,8 @@ import { Helmet } from 'react-helmet-async';
 import { track } from "@vercel/analytics";
 import { QuizFilters } from "@/components/quiz/QuizFilters";
 import { QuizQuestion } from "@/components/quiz/QuizQuestion";
-import { QUESTOES_SEM_CONTA, useQuizData } from "@/hooks/useQuizData";
+import { useQuizData } from "@/hooks/useQuizData";
+import { FeedbackDialog } from "@/components/FeedbackDialog";
 import { useAuth } from "@/hooks/useAuth";
 import { Loader2, Sparkles } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -40,9 +41,9 @@ const Quiz = () => {
   const { questions, loading, error, fetchQuestions } = useQuizData();
   const { user, loading: authLoading } = useAuth();
 
-  // Espera a sessão resolver antes de buscar: quem está logado leva o banco
-  // inteiro, quem não está leva a amostra sorteada, e quem acabou de entrar
-  // precisa que a lista seja refeita.
+  // Espera a sessão resolver antes de buscar: com sessão a query pede também
+  // as colunas que só quem tem conta lê (ai_explanation), e quem acabou de
+  // entrar precisa que a lista seja refeita.
   useEffect(() => {
     if (authLoading) return;
 
@@ -97,7 +98,7 @@ const Quiz = () => {
     <>
       <Helmet>
         <title>Questões de Concursos Públicos por Matéria | Passar Concursos</title>
-        <meta name="description" content="Resolva questões de concursos públicos por matéria e dificuldade, com gabarito na hora. Gratuito: crie uma conta para registrar seu desempenho." />
+        <meta name="description" content="Resolva questões de concursos públicos por matéria e dificuldade, com gabarito na hora. Gratuito e sem cadastro." />
         <link rel="canonical" href={`${SITE_URL}/quiz`} />
         
         {/* Open Graph */}
@@ -180,11 +181,11 @@ const Quiz = () => {
                 </div>
                 {!user && (
                   <p className="text-xs sm:text-sm text-muted-foreground px-1">
-                    Esta é uma amostra de {questions.length} questões, sorteada a cada visita.{" "}
+                    Todas as questões são abertas, sem cadastro.{" "}
                     <Link to="/auth?modo=cadastro" className="text-primary underline">
                       Crie uma conta gratuita
                     </Link>{" "}
-                    para ver todas.
+                    se quiser fazer anotações nas questões e usar o planner de estudos.
                   </p>
                 )}
                 
@@ -199,6 +200,19 @@ const Quiz = () => {
                   hasPrevious={currentQuestionIndex > 0}
                   hasNext={currentQuestionIndex < questions.length - 1}
                 />
+
+                <p className="px-1 text-xs sm:text-sm text-muted-foreground">
+                  Achou erro nesta questão ou no gabarito?{" "}
+                  <FeedbackDialog
+                    contexto={`Questão ${questions[currentQuestionIndex].id}${
+                      questions[currentQuestionIndex].prova ? ` (${questions[currentQuestionIndex].prova})` : ""
+                    }`}
+                  >
+                    <button type="button" className="text-primary underline">
+                      Avise a gente
+                    </button>
+                  </FeedbackDialog>
+                </p>
               </section>
             )}
 

@@ -4,9 +4,6 @@ import { db } from "@/integrations/neon/client";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
 
-/** Quantas questões o visitante sem conta recebe por vez. */
-export const QUESTOES_SEM_CONTA = 5;
-
 /**
  * Colunas que o role `anonymous` pode ler (ver o GRANT em neon/schema.sql).
  * Pedir "*" sem sessão volta negado, porque `ai_explanation` e `created_by`
@@ -14,19 +11,6 @@ export const QUESTOES_SEM_CONTA = 5;
  */
 const COLUNAS_PUBLICAS =
   "id, question, options, correct_answer, subject, difficulty, is_official, assunto, banca, prova";
-
-/** Amostra sem repetição, por Fisher-Yates sobre uma cópia da lista. */
-function amostraAleatoria<T>(itens: T[], quantidade: number): T[] {
-  const copia = [...itens];
-  const tamanho = Math.min(quantidade, copia.length);
-
-  for (let i = 0; i < tamanho; i++) {
-    const j = i + Math.floor(Math.random() * (copia.length - i));
-    [copia[i], copia[j]] = [copia[j], copia[i]];
-  }
-
-  return copia.slice(0, tamanho);
-}
 
 interface Question {
   id: string;
@@ -105,9 +89,9 @@ export function useQuizData() {
         options: typeof q.options === "string" ? JSON.parse(q.options) : q.options,
       }));
 
-      // Quem não tem conta recebe uma amostra do banco, sorteada a cada
-      // carregamento; a lista completa é o que a conta gratuita entrega.
-      setQuestions(semSessao ? amostraAleatoria(parsed, QUESTOES_SEM_CONTA) : parsed);
+      // Todas as questões, com ou sem conta: o banco de questões é gratuito e
+      // aberto. A conta serve para guardar o que é da pessoa (anotações, planner).
+      setQuestions(parsed);
     } catch (err: any) {
       console.error("Error fetching questions:", err);
       setError(err.message || "Erro ao carregar questões");

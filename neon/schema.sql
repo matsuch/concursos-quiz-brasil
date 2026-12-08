@@ -838,3 +838,36 @@ BEGIN
   END IF;
 END;
 $$;
+
+
+-- =============================================================================
+-- FEEDBACK — caixa de sugestões (ver neon/migrations/20261208_feedback.sql)
+-- =============================================================================
+
+CREATE TABLE IF NOT EXISTS public.feedback (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  mensagem TEXT NOT NULL CHECK (char_length(btrim(mensagem)) BETWEEN 3 AND 2000),
+  contato TEXT CHECK (contato IS NULL OR char_length(contato) <= 200),
+  pagina TEXT CHECK (pagina IS NULL OR char_length(pagina) <= 300),
+  created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.feedback ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Qualquer visitante envia feedback" ON public.feedback;
+CREATE POLICY "Qualquer visitante envia feedback"
+  ON public.feedback FOR INSERT WITH CHECK (true);
+
+-- O privilégio padrão do banco dá arwd ao `authenticated` em toda tabela nova;
+-- aqui fica só o INSERT, e só nas colunas que o formulário preenche.
+DO $$
+DECLARE r TEXT;
+BEGIN
+  FOREACH r IN ARRAY ARRAY['anonymous', 'authenticated'] LOOP
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = r) THEN
+      EXECUTE format('REVOKE ALL ON public.feedback FROM %I', r);
+      EXECUTE format('GRANT INSERT (mensagem, contato, pagina) ON public.feedback TO %I', r);
+    END IF;
+  END LOOP;
+END;
+$$;

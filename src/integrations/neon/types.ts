@@ -812,6 +812,30 @@ export type Database = {
         }
         Relationships: []
       }
+      feedback: {
+        Row: {
+          id: string
+          mensagem: string
+          contato: string | null
+          pagina: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          mensagem: string
+          contato?: string | null
+          pagina?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          mensagem?: string
+          contato?: string | null
+          pagina?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
     }
     Functions: {
       delete_my_account: {

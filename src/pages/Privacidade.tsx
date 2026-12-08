@@ -14,7 +14,7 @@ const Privacidade = () => (
     titulo="Política de privacidade"
     descricao="Quais dados o Passar Concursos coleta, para que usa, com quem compartilha e como você pode excluí-los."
     caminho="/privacidade"
-    atualizadoEm="16/11/2026"
+    atualizadoEm="08/12/2026"
   >
     <p>
       Esta página explica quais dados pessoais o {NOME_SITE} trata, para quê, e como você exerce seus direitos
@@ -38,6 +38,8 @@ const Privacidade = () => (
     <p><strong>Interesse em recursos pagos.</strong> Se você preencher o formulário de interesse no gerador de
       plano de estudos, guardamos o e-mail informado e, se você quiser informar, WhatsApp, concurso de interesse e
       mensagem. Usamos esses dados só para avisar você quando o recurso estiver disponível.</p>
+    <p><strong>Feedback.</strong> Se você usar o botão "Dar feedback", guardamos a mensagem, a página em que você
+      estava e, só se você informar, um contato para resposta. Usamos isso só para corrigir e melhorar o site.</p>
     <p><strong>Dados de navegação.</strong> Medimos a audiência com o Vercel Web Analytics, que registra páginas
       visitadas, origem do acesso, tipo de dispositivo e país de forma agregada, sem cookies e sem identificar
       você individualmente.</p>
@@ -48,6 +50,7 @@ const Privacidade = () => (
       <li>Guardar e mostrar seu progresso de estudo (execução do serviço).</li>
       <li>Entender quais páginas são usadas e melhorar o site (legítimo interesse, com dados agregados).</li>
       <li>Avisar sobre recursos em que você registrou interesse (seu consentimento, dado ao enviar o formulário).</li>
+      <li>Ler e responder o feedback que você enviar (seu consentimento, dado ao enviar a mensagem).</li>
     </ul>
 
     <h2>Com quem compartilhamos</h2>
