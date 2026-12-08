@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { CONTATO, NOME_SITE } from "@/config/site";
+import { FeedbackDialog } from "@/components/FeedbackDialog";
 
 const SECOES = [
   {
@@ -45,6 +46,18 @@ const Footer = () => (
                   </Link>
                 </li>
               ))}
+              {secao.titulo === "Sobre" && (
+                <li>
+                  <FeedbackDialog>
+                    <button
+                      type="button"
+                      className="text-muted-foreground hover:text-foreground hover:underline"
+                    >
+                      Dar feedback
+                    </button>
+                  </FeedbackDialog>
+                </li>
+              )}
               {secao.titulo === "Sobre" && (
                 <li>
                   <a

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
-import { RotateCcw, Loader2 } from "lucide-react";
+import { RotateCcw, Loader2, SlidersHorizontal } from "lucide-react";
 import { db } from "@/integrations/neon/client";
 import { toast } from "sonner";
 
@@ -22,6 +22,11 @@ interface QuizFiltersProps {
 
 export function QuizFilters({ filters, onFilterChange, loading }: QuizFiltersProps) {
   const [loadingFilters, setLoadingFilters] = useState(true);
+  // No celular os seis filtros empilhados empurravam a questão para baixo da
+  // tela; lá eles ficam fechados atrás do botão "Filtrar". No desktop sempre
+  // aparecem (md:block).
+  const [filtrosAbertos, setFiltrosAbertos] = useState(false);
+  const filtrosAtivos = Object.values(filters).filter(Boolean).length;
   const [availableOptions, setAvailableOptions] = useState({
     subjects: [] as string[],
     difficulties: [] as string[],
@@ -121,17 +126,30 @@ export function QuizFilters({ filters, onFilterChange, loading }: QuizFiltersPro
 
   return (
     <div>
-      <div className="mb-6">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Questões de Concurso</h2>
+      <div className="mb-4 md:mb-6">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-2xl font-semibold text-foreground">Questões de Concurso</h2>
+          <Button
+            variant="outline"
+            size="sm"
+            className="gap-2 md:hidden"
+            aria-expanded={filtrosAbertos}
+            aria-controls="filtros-questoes"
+            onClick={() => setFiltrosAbertos((aberto) => !aberto)}
+          >
+            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+            Filtrar{filtrosAtivos > 0 ? ` (${filtrosAtivos})` : ""}
+          </Button>
+        </div>
         {loadingFilters && (
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <div className="mt-2 hidden md:flex items-center gap-2 text-sm text-muted-foreground">
             <Loader2 className="h-4 w-4 animate-spin" />
             Carregando filtros...
           </div>
         )}
       </div>
 
-      <Card className="p-6 space-y-6">
+      <Card id="filtros-questoes" className={`${filtrosAbertos ? "block" : "hidden"} md:block p-4 md:p-6 space-y-4 md:space-y-6`}>
         {/* First Row - Main Filters */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Subject Filter */}
