@@ -9,6 +9,10 @@
 -- As mensagens são lidas pelo dono do banco (console do Neon ou SQL direto).
 -- A tabela não guarda user_id: o contato é opcional e digitado pela pessoa.
 --
+-- Aplicada em produção em 2026-12-08. Depois de aplicar, atualize o cache de
+-- schema da Data API (console: Data API > Refresh schema cache, ou
+-- `neon data-api refresh-schema`); só o NOTIFY pgrst não bastou.
+--
 -- Idempotente: pode rodar de novo sem erro.
 -- =============================================================================
 
